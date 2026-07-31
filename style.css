@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffffff, #f9efe2, #dff4ff);
+    height: 100vh;
+}
+
+.slider {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    transform: scale(0.95);
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.card {
+    width: 800px;
+    max-width: 90%;
+    background: white;
+    border-radius: 30px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #eef4f9;
+}
+
+.card::before {
+    content: "🌸";
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 35px;
+}
+
+.card::after {
+    content: "💙";
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    font-size: 35px;
+}
+
+h1 {
+    font-family: 'Marck Script', cursive;
+    font-size: 50px;
+    color: #4ea5ff;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: 'Marck Script', cursive;
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #8b6b5b;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.flowers {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+button {
+    margin-top: 30px;
+    padding: 14px 38px;
+    border: none;
+    border-radius: 40px;
+    font-size: 17px;
+    background: #7cc6ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+    box-shadow: 0 5px 15px rgba(124, 198, 255, 0.4);
+}
+
+button:hover {
+    background: #5caef0;
+    transform: scale(1.05);
+}
+
+.bigHeart {
+    font-size: 90px;
+    animation: heart 1.2s infinite;
+    margin: 5px 0;
+}
+
+@keyframes heart {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fly linear forwards;
+}
+
+@keyframes fly {
+    0% {
+        transform: translateY(100vh) scale(0.4);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(1.4);
+        opacity: 0;
+    }
+}
